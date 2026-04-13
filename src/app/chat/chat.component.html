@@ -1,0 +1,55 @@
+<div class="chat-page" [class.chat-embedded]="embedded">
+  <section class="chat-container" aria-label="Travel Assistant Chat">
+    <header class="chat-header">
+      <div>
+        <h1>Travel Assistant</h1>
+        <p>Professional travel planning support</p>
+      </div>
+      <span class="status-pill">Online</span>
+    </header>
+
+    <main #messagesContainer class="messages-area">
+      <div
+        *ngFor="let msg of messages"
+        class="message"
+        [class.user-message]="msg.sender === 'user'"
+        [class.bot-message]="msg.sender === 'bot'"
+      >
+        <div class="message-content">
+          <div class="message-text">{{ msg.text }}</div>
+        </div>
+      </div>
+
+      <div *ngIf="isLoading" class="message bot-message">
+        <div class="message-content">
+          <div class="typing-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="quick-actions" *ngIf="messages.length <= 1">
+      <p class="actions-title">Popular questions:</p>
+      <button class="action-btn" (click)="selectQuickAction('Best beaches for budget travelers')">Budget Beaches</button>
+      <button class="action-btn" (click)="selectQuickAction('Best time to visit Tokyo')">Tokyo Tips</button>
+      <button class="action-btn" (click)="selectQuickAction('Visa requirements for US citizens')">Visa Help</button>
+    </div>
+
+    <footer class="input-footer">
+      <input
+        type="text"
+        [(ngModel)]="userMessage"
+        placeholder="Type your question..."
+        (keydown.enter)="onEnter($event)"
+        [attr.aria-label]="'Message input'"
+        class="message-input"
+      />
+      <button type="button" (click)="sendMessage()" [disabled]="isSendDisabled" class="send-button">
+        Send
+      </button>
+    </footer>
+  </section>
+</div>

@@ -1,0 +1,58 @@
+<main class="landing-shell">
+  <section class="landing" *ngIf="!isChatOpen" aria-label="Travel Assistant landing page">
+    <header class="site-header">
+      <div class="logo">Travel Assistant</div>
+      <button class="header-cta" type="button" (click)="toggleChat()">Try Assistant</button>
+    </header>
+
+    <div class="hero-grid">
+      <article class="hero-copy">
+        <p class="kicker">AI travel operations</p>
+        <h1>Plan exceptional trips with calm, professional clarity.</h1>
+        <p>
+          Built for modern travelers and teams that need reliable itineraries, destination insights, and instant guidance.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" type="button" (click)="toggleChat()">Open Travel Assistant</button>
+          <span>Replies in seconds with practical recommendations.</span>
+        </div>
+      </article>
+
+      <article class="hero-panel" aria-hidden="true">
+        <h2>From idea to itinerary</h2>
+        <ul>
+          <li>Discover destination options by season and budget</li>
+          <li>Build day-by-day plans with smart pacing</li>
+          <li>Get documents and visa reminders before departure</li>
+        </ul>
+      </article>
+    </div>
+
+    <section class="metrics" aria-label="Service highlights">
+      <article>
+        <h3>24/7</h3>
+        <p>Always-on travel support</p>
+      </article>
+      <article>
+        <h3>120+</h3>
+        <p>Destination templates</p>
+      </article>
+      <article>
+        <h3>Fast</h3>
+        <p>Actionable responses in seconds</p>
+      </article>
+    </section>
+  </section>
+
+  <section class="chat-frame" [class.open]="isChatOpen" [attr.aria-hidden]="!isChatOpen">
+    <app-chat [embedded]="true"></app-chat>
+  </section>
+
+  <button class="floating-chat" type="button" (click)="toggleChat()" *ngIf="!isChatOpen" aria-label="Open chat">
+    Chat now
+  </button>
+
+  <button class="back-btn" type="button" (click)="toggleChat()" *ngIf="isChatOpen" aria-label="Back to landing">
+    Back to landing
+  </button>
+</main>
